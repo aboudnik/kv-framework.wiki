@@ -1,6 +1,13 @@
+# H1 The purpose
+
 The core KV framework is an extremely simplistic implementation of consistent storage for POJOs.
-This framework provides an opportunity to use various JSR-107 providers and organizes a 
-transactional system for accessing given caches and storing objects in a key-value format.  
+It provides an opportunity to use various JSR-107 providers or even jdbc to build a  transactional system to store objects in a key-value format.
+
+Principles:
+* simplicity: clean API, lambda transaction, no state machine, no annotations, persistent references, no concurrency
+* portability: no vendor-locks; works on any JSR-107 or even on jdbc data sources
+* consistency: coherency cache, ACID behavior for associated objects, supports rollback, optimistic execution
+
 
 Before start, you need to initialize the context, which is the interface for interaction with 
 various providers, start of transaction becomes possible after that. By using open transaction we 
