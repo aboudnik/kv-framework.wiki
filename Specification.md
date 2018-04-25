@@ -1,3 +1,4 @@
+The core KV framework is an extremely simplistic implementation of consistent storage for POJOs.
 This framework provides an opportunity to use various JSR-107 providers and organizes a 
 transactional system for accessing given caches and storing objects in a key-value format.  
 
@@ -19,6 +20,6 @@ object of this class - assumed that it may be used as reference to an object
 
 Assumptions:
 
-*Framework has been built on top either one:
-** Key-Value storage (JSR-107 compatible) implementation
-** jdbc data source
+Framework has been built on top either one:
+* Key-Value storage (JSR-107 compatible) implementation
+* jdbc data source
