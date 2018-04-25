@@ -19,7 +19,6 @@ object of this class - assumed that it may be used as reference to an object
 
 Assumptions:
 
-Framework has been built on top of:
-* Key-Value storage (JSR-107 compatible) implementation
-or
-* jdbc data source
+*Framework has been built on top either one:
+** Key-Value storage (JSR-107 compatible) implementation
+** jdbc data source
