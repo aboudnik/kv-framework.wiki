@@ -11,9 +11,17 @@ no vendor-locks; works on any JSR-107 or even on jdbc data sources
 ## consistency
 coherency cache, ACID behavior for associated objects, supports rollback, optimistic execution
 
-
+# Getting started
 Before start, you need to initialize the context, which is the interface for interaction with 
-various providers, start of transaction becomes possible after that. By using open transaction we 
+various providers.
+
+```java
+TransactionFactory.getOrCreateTransaction(
+  CacheProvider.IGNITE,
+  () -> new IgniteTransaction(Ignition.getOrStart(new IgniteConfiguration())), true).withCache(classes);
+```
+
+start of transaction becomes possible after that. By using open transaction we 
 can save objects in persistent storage, search for objects in it by class (used as the class 
 of object stored in value) and key, as well as delete previously saved objects. 
 After describing required actions with object, transaction may be closed in two ways: 
