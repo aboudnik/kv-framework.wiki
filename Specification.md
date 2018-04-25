@@ -4,9 +4,12 @@ It provides an opportunity to use various JSR-107 providers or even jdbc to buil
 
 # Principles
 Strong architectural principles make possible the minimalism in design:
-* simplicity: clean API, lambda transaction, no state machine, no annotations, persistent references, no concurrency
-* portability: no vendor-locks; works on any JSR-107 or even on jdbc data sources
-* consistency: coherency cache, ACID behavior for associated objects, supports rollback, optimistic execution
+## simplicity
+clean API, lambda transaction, no state machine, no annotations, persistent references, no concurrency
+## portability
+no vendor-locks; works on any JSR-107 or even on jdbc data sources
+## consistency
+coherency cache, ACID behavior for associated objects, supports rollback, optimistic execution
 
 
 Before start, you need to initialize the context, which is the interface for interaction with 
