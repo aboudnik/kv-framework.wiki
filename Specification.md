@@ -16,9 +16,14 @@ Before start, you need to initialize the context, which is the interface for int
 various providers.
 
 ```java
-TransactionFactory.getOrCreateTransaction(
-  CacheProvider.IGNITE,
-  () -> new IgniteTransaction(Ignition.getOrStart(new IgniteConfiguration())), true).withCache(classes);
+Class[] classes = {ComplexRefTestEntry.class, ComplexTestEntry.class, ComplexTestEntry2.class, MutableTestEntry.class, RefTestEntry.class, TestEntry.class, Person.class};
+
+TransactionFactory.getOrCreateTransaction(IgniteTransaction.class, () -> new IgniteTransaction(Ignition.getOrStart(new IgniteConfiguration())), true)
+                .withCache(classes);
+```
+or for the case of Hazelcast
+```java
+TransactionFactory.getOrCreateTransaction(HazelcastTransaction.class, () -> new HazelcastTransaction(Hazelcast.newHazelcastInstance()), true);
 ```
 
 start of transaction becomes possible after that. By using open transaction we 
