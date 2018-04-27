@@ -40,10 +40,6 @@ tx.transaction(new TestEntry("key"));
 ```
 or
 ```java
-TestEntry saveResult = new TestEntry("key").save();
-```
-or even
-```java
 tx.transaction(() -> {
                 new TestEntry("key").save();
             });
