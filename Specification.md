@@ -16,14 +16,17 @@ Before start, you need to initialize the context, which is the interface for int
 various providers such as Ignite:
 
 ```java
-Class[] classes = {ComplexRefTestEntry.class, ComplexTestEntry.class, ComplexTestEntry2.class, MutableTestEntry.class, RefTestEntry.class, TestEntry.class, Person.class};
+Class[] classes = {ComplexRefTestEntry.class, ComplexTestEntry.class, ComplexTestEntry2.class, MutableTestEntry.class,
+ RefTestEntry.class, TestEntry.class, Person.class};
 
-TransactionFactory.getOrCreateTransaction(IgniteTransaction.class, () -> new IgniteTransaction(Ignition.getOrStart(new IgniteConfiguration())), true)
+TransactionFactory.getOrCreateTransaction(IgniteTransaction.class,
+    () -> new IgniteTransaction(Ignition.getOrStart(new IgniteConfiguration())), true)
                 .withCache(classes);
 ```
 or Hazelcast
 ```java
-TransactionFactory.getOrCreateTransaction(HazelcastTransaction.class, () -> new HazelcastTransaction(Hazelcast.newHazelcastInstance()), true);
+TransactionFactory.getOrCreateTransaction(HazelcastTransaction.class, 
+    () -> new HazelcastTransaction(Hazelcast.newHazelcastInstance()), true);
 ```
 
 After that we can start transaction like this: 
