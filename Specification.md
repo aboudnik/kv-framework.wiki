@@ -11,6 +11,9 @@ no vendor-locks; works on any JSR-107 or even on jdbc data sources
 ## consistency
 coherency cache, ACID behavior for associated objects, supports rollback, optimistic execution
 
+# Statechart
+![Statechart](https://github.com/aboudnik/kv-framework/blob/master/blobs/images/Whiteboard_2018-05-02_121840.png)
+
 # Getting started
 Before start, you need to initialize the context, which is the interface for interaction with 
 various providers such as Ignite:
